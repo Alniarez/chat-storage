@@ -21,5 +21,6 @@
 ## Category-zhCN: 聊天
 ## Category-zhTW: 對話
 
+Libs/AlnUI.lua
 ChatStorage.lua
 ChatStorageSettings.lua [AllowLoadGameType mainline]

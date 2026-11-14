@@ -150,7 +150,7 @@ local function RegisterCompartment()
 		func                = function()
 			if GetMouseButtonClicked() == "RightButton" then
 				if ChatStorage.settingsCategory then
-					Settings.OpenToCategory(ChatStorage.settingsCategory.ID)
+					Settings.OpenToCategory(ChatStorage.settingsCategory:GetID())
 				else
 					PrintHelp()
 				end

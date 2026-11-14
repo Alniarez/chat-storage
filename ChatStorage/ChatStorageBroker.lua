@@ -33,7 +33,7 @@ local dataobj = LDB:NewDataObject("ChatStorage", {
 			if onEnter then onEnter(self) end
 		elseif button == "RightButton" then
 			if ChatStorage.settingsCategory then
-				Settings.OpenToCategory(ChatStorage.settingsCategory.ID)
+				Settings.OpenToCategory(ChatStorage.settingsCategory:GetID())
 			else
 				ChatStorage.PrintHelp()
 			end

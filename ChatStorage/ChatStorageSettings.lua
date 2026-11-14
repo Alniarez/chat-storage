@@ -15,58 +15,38 @@ local function SetLogging(state)
 	end
 end
 
--- Settings category ------------------------------
-local category, layout = Settings.RegisterVerticalLayoutCategory("ChatStorage")
-addon.settingsCategory = category
-ChatStorage.settingsCategory = category
-
 local function InitializeSettings()
+	local options = ChatStorageDB.options
+	if options.chatLoggingEnabled == nil then
+		options.chatLoggingEnabled = true
+	end
+	if options.enableOnLogin == nil then
+		options.enableOnLogin = true
+	end
 
-	-- Current logging state ------------------------------
-	local loggingSetting = Settings.RegisterAddOnSetting(
-		category,
-		"CS_CHATLOG_STATE",
-		"chatLoggingEnabled",
-		ChatStorageDB.options,
-		Settings.VarType.Boolean,
-		"Log chat",
-		Settings.Default.True
-	)
+	-- drawn on its own frame (canvas): addon options on Blizzard's settings rows get its Discord settings blocked
+	local page = AlnUI:CreateSettingsPage({ name = "ChatStorage" })
 
-	Settings.CreateCheckbox(
-		category,
-		loggingSetting,
-		"Enable or disable WoW chat logging."
-	)
+	page:AddCheckbox({
+		label   = "Log chat",
+		tooltip = "Enable or disable WoW chat logging.",
+		get     = function() return options.chatLoggingEnabled end,
+		set     = function(value)
+			options.chatLoggingEnabled = value
+			SetLogging(value)
+		end,
+	})
 
-	Settings.SetOnValueChangedCallback("CS_CHATLOG_STATE", function()
-		local value = Settings.GetValue("CS_CHATLOG_STATE")
-		ChatStorageDB.options.chatLoggingEnabled = value
-		SetLogging(value)
-	end)
+	page:AddCheckbox({
+		label   = "Enable on character login",
+		tooltip = "If enabled, ChatStorage will automatically enable chat logging when you log in.",
+		get     = function() return options.enableOnLogin end,
+		set     = function(value) options.enableOnLogin = value end,
+	})
 
-	-- Enable on login ------------------------------
-	local loginSetting = Settings.RegisterAddOnSetting(
-		category,
-		"CS_ENABLE_ON_LOGIN",
-		"enableOnLogin",
-		ChatStorageDB.options,
-		Settings.VarType.Boolean,
-		"Enable on character login",
-		Settings.Default.True
-	)
-
-	Settings.CreateCheckbox(
-		category,
-		loginSetting,
-		"If enabled, ChatStorage will automatically enable chat logging when you log in."
-	)
-
-	Settings.SetOnValueChangedCallback("CS_ENABLE_ON_LOGIN", function()
-		ChatStorageDB.options.enableOnLogin = Settings.GetValue("CS_ENABLE_ON_LOGIN")
-	end)
-
-	Settings.RegisterAddOnCategory(category)
+	local category = page:Register()
+	addon.settingsCategory = category
+	ChatStorage.settingsCategory = category
 end
 
 local settingsFrame = CreateFrame("Frame")
