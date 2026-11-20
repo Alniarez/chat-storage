@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.5
+
+- Updated UI library
+
 ## 1.1.4
 
 - Altered options menu

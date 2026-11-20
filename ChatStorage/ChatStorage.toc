@@ -4,7 +4,7 @@
 ## Author: Alniarez
 ## X-Curse-Project-ID: 1482513
 ## OptionalDeps: AlniDev
-## Version: 1.1.3
+## Version: 1.1.5
 ## SavedVariables: ChatStorageDB
 
 ## IconTexture: Interface\Icons\ui_chat
@@ -21,6 +21,6 @@
 ## Category-zhCN: 聊天
 ## Category-zhTW: 對話
 
-Libs/AlnUI.lua
+Libs/AlnUISettings.lua
 ChatStorage.lua
 ChatStorageSettings.lua [AllowLoadGameType mainline]

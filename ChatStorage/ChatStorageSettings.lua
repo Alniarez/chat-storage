@@ -24,7 +24,6 @@ local function InitializeSettings()
 		options.enableOnLogin = true
 	end
 
-	-- drawn on its own frame (canvas): addon options on Blizzard's settings rows get its Discord settings blocked
 	local page = AlnUI:CreateSettingsPage({ name = "ChatStorage" })
 
 	page:AddCheckbox({

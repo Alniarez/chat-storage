@@ -2,7 +2,7 @@
 
 Automatically enables chat logging on login.
 
-Logs are written to `World of Warcraft/_retail_/Logs/WoWChatLog.txt`.
+Logs are written to `Logs/WoWChatLog.txt` in the game's folder (`World of Warcraft/_retail_/`, `_forever_/`...).
 
 ## Commands
 
