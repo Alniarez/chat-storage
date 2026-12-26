@@ -1,10 +1,10 @@
-## Interface: 120105, 16001
+## Interface: 120107, 16001
 ## Title: Chat Storage
 ## Notes: Automatically enables chat logging on login
 ## Author: Alniarez
 ## X-Curse-Project-ID: 1482513
 ## OptionalDeps: AlniDev
-## Version: 1.1.5
+## Version: 1.1.6
 ## SavedVariables: ChatStorageDB
 
 ## IconTexture: Interface\Icons\ui_chat

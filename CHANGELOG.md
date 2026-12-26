@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.6
+
+- TOC update
+
 ## 1.1.5
 
 - Updated UI library

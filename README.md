@@ -13,6 +13,6 @@ Logs are written to `Logs/WoWChatLog.txt` in the game's folder (`World of Warcra
 
 ---
 
-Found a bug or have an idea? Open an issue on [GitHub](https://github.com/Alniarez/chat-storage/issues) or leave a comment on CurseForge.
+Found a bug or have a suggestion? Open an issue on [GitHub](https://github.com/Alniarez/chat-storage/issues) or leave a comment on CurseForge.
 
 More addons: [CurseForge](https://www.curseforge.com/members/alniarez/projects)
